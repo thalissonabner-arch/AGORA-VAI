@@ -14,6 +14,7 @@ var brake := false
 var left := false
 var right := false
 var wheel_value := 0.0
+
 func _ready() -> void:
     Engine.max_fps = 60
     _make_environment()
