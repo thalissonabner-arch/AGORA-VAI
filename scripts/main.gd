@@ -16,6 +16,7 @@ var right := false
 var wheel_value := 0.0
 
 func _ready() -> void:
+    print("STREET LEGENDS - TESTE NOVO")
     Engine.max_fps = 60
     _make_environment()
     _make_terrain_and_track()
@@ -57,12 +58,14 @@ func _make_environment() -> void:
     sun.light_energy = 1.25
     sun.shadow_enabled = true
     add_child(sun)
+    
 func _mat(color: Color, roughness := 0.8, metallic := 0.0) -> StandardMaterial3D:
     var m := StandardMaterial3D.new()
     m.albedo_color = color
     m.roughness = roughness
     m.metallic = metallic
     return m
+    
 func _box(parent: Node3D, name: String, pos: Vector3, size: Vector3, material: Material, collision := false) -> Node3D:
     var mesh_node := MeshInstance3D.new()
     mesh_node.name = name
@@ -80,12 +83,14 @@ func _box(parent: Node3D, name: String, pos: Vector3, size: Vector3, material: M
         shape.position = pos
         parent.add_child(shape)
     return mesh_node
+    
 func _static_box(name: String, pos: Vector3, size: Vector3, material: Material) -> void:
     var body := StaticBody3D.new()
     body.name = name
     body.position = pos
     add_child(body)
     _box(body, name + "Mesh", Vector3.ZERO, size, material, true)
+    
 func _make_terrain_and_track() -> void:
     var grass := _mat(Color(0.18, 0.31, 0.19))
     var asphalt := _mat(Color(0.095, 0.105, 0.12), 0.95)
@@ -102,6 +107,7 @@ func _make_terrain_and_track() -> void:
     for x in [-4.0, 4.0]:
         _static_box("EastGuardrail", Vector3(48 + x, 0.25, 0), Vector3(0.25, 0.65, 72), barrier)
         _static_box("WestGuardrail", Vector3(-48 + x, 0.25, 0), Vector3(0.25, 0.65, 72), barrier)
+
 func _make_roadside_props() -> void:
     var trunk_mat := _mat(Color(0.22, 0.13, 0.08))
     var leaf_mat := _mat(Color(0.10, 0.25, 0.13))
@@ -125,6 +131,7 @@ func _make_roadside_props() -> void:
             crown.position = Vector3(x, 3.0, z)
             crown.material_override = leaf_mat
             add_child(crown)
+            
 func _make_car() -> void:
     car = RigidBody3D.new()
     car.name = "Player - R34 inspired prototype"
@@ -170,6 +177,7 @@ func _make_car() -> void:
             hub.rotation_degrees.z = 90
             hub.material_override = silver
             wheel.add_child(hub)
+            
 func _car_box(n: String, pos: Vector3, size: Vector3, material: Material) -> void:
     var node := MeshInstance3D.new()
     node.name = n
@@ -179,6 +187,7 @@ func _car_box(n: String, pos: Vector3, size: Vector3, material: Material) -> voi
     node.position = pos
     node.material_override = material
     car.add_child(node)
+    
 func _make_camera() -> void:
     camera = Camera3D.new()
     camera.name = "Third Person Camera"
@@ -187,6 +196,7 @@ func _make_camera() -> void:
     add_child(camera)
     camera.position = car.global_position + Vector3(0, 4.2, -8.5)
     camera.look_at(car.global_position + Vector3(0, 1.0, 2.0), Vector3.UP)
+
 func _process_camera(delta: float) -> void:
     if not is_instance_valid(car) or not is_instance_valid(camera):
         return
@@ -194,8 +204,10 @@ func _process_camera(delta: float) -> void:
     camera.global_position = camera.global_position.lerp(desired.origin, 1.0 - exp(-5.0 * delta))
     var target := car.global_position + Vector3.UP * 1.0 + -car.global_basis.z * 2.0
     camera.look_at(target, Vector3.UP)
+    
 func _physics_process(_delta: float) -> void:
     _process_camera(get_physics_process_delta_time())
+    
 func _make_hud() -> void:
     hud = CanvasLayer.new()
     add_child(hud)
@@ -230,6 +242,7 @@ func _make_hud() -> void:
     panel.set_meta("wheel_area", wheel_area)
     panel.set_meta("left_button", left_btn)
     panel.set_meta("right_button", right_btn)
+    
 func _label(parent: Control, text_value: String, a: Vector2, b: Vector2, size: int, align: HorizontalAlignment) -> Label:
     var l := Label.new()
     l.text = text_value
@@ -243,6 +256,7 @@ func _label(parent: Control, text_value: String, a: Vector2, b: Vector2, size: i
     l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
     parent.add_child(l)
     return l
+    
 func _button(parent: Control, text_value: String, a: Vector2, b: Vector2) -> Button:
     var btn := Button.new()
     btn.text = text_value
@@ -256,6 +270,7 @@ func _button(parent: Control, text_value: String, a: Vector2, b: Vector2) -> But
     btn.add_theme_stylebox_override("pressed", _button_style(Color(0.08, 0.22, 0.42, 0.9)))
     parent.add_child(btn)
     return btn
+    
 func _button_style(c: Color) -> StyleBoxFlat:
     var s := StyleBoxFlat.new()
     s.bg_color = c
