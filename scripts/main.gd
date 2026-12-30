@@ -22,19 +22,25 @@ func _ready() -> void:
     _make_car()
     _make_camera()
     _make_hud()
+
 func _process(_delta: float) -> void:
     if not is_instance_valid(car):
         return
+
     var steer := 0.0
     if steering_mode == "wheel":
         steer = wheel_value
     else:
         steer = float(right) - float(left)
+
     car.set_drive_input(float(gas), float(brake), steer)
-    var speed_kmh: int = round(car.linear_velocity.length() * 3.6)
-    speed_label.text = "%03d km/h" % speed_kmh
-    rpm_label.text = "RPM %04d" % car.get_rpm()
-    gear_label.text = str(car.get_gear())
+
+    if is_instance_valid(speed_label):
+        var speed_kmh: int = round(car.linear_velocity.length() * 3.6)
+        speed_label.text = "%03d km/h" % speed_kmh
+        rpm_label.text = "RPM %04d" % car.get_rpm()
+        gear_label.text = str(car.get_gear())
+
 func _make_environment() -> void:
     var world := WorldEnvironment.new()
     var env := Environment.new()
@@ -192,6 +198,7 @@ func _physics_process(_delta: float) -> void:
 func _make_hud() -> void:
     hud = CanvasLayer.new()
     add_child(hud)
+    hud.visible = false
     var panel := Control.new()
     panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     hud.add_child(panel)
@@ -278,9 +285,3 @@ func _toggle_mode() -> void:
     panel.get_node("VirtualSteeringWheel").set_process_input(steering_mode == "wheel")
     panel.get_meta("left_button").visible = steering_mode == "buttons"
     panel.get_meta("right_button").visible = steering_mode == "buttons"
-func _static_box(n: String, pos: Vector3, size: Vector3, material: Material) -> void:
-    var body := StaticBody3D.new()
-    body.name = n
-    body.position = pos
-    add_child(body)
-    _box(body, n + "Mesh", Vector3.ZERO, size, material, true)
