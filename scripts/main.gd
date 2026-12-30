@@ -279,3 +279,9 @@ func _toggle_mode() -> void:
     panel.get_node("VirtualSteeringWheel").set_process_input(steering_mode == "wheel")
     panel.get_meta("left_button").visible = steering_mode == "buttons"
     panel.get_meta("right_button").visible = steering_mode == "buttons"
+func _static_box(n: String, pos: Vector3, size: Vector3, material: Material) -> void:
+    var body := StaticBody3D.new()
+    body.name = n
+    body.position = pos
+    add_child(body)
+    _box(body, n + "Mesh", Vector3.ZERO, size, material, true)
