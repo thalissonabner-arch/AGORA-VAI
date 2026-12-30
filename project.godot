@@ -11,7 +11,7 @@ config/description="Street Legends - Android driving prototype"
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/handheld/orientation=1
-window/stretch/mode="canvas_items"
+window/stretch/mode="viewport"
 
 [rendering]
 renderer/rendering_method="gl_compatibility"
